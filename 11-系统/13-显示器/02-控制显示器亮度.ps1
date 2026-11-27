@@ -26,5 +26,9 @@ Set-MonitorBrightness -Monitor "\\.\DISPLAY6" -Value 100
 # MonitorConfig 模块是使用powershell7安装的, 所以使用 pwsh.exe 来运行
 pwsh.exe -NoProfile -Command "Set-MonitorBrightness -Monitor '\\.\DISPLAY5' -Value '100'"
 
-# 如果要结合Listary来使用的话, 可以把参数替换为查询参数 {query}
+#############################
+# 结合Listary来使用
+# 参数替换为查询参数 {query}
+#############################
 pwsh.exe -NoProfile -Command "Set-MonitorBrightness -Monitor '\\.\DISPLAY5' -Value '{query}'"
+pwsh.exe -NoProfile -Command " '\\.\DISPLAY5', '\\.\DISPLAY6' | ForEach-Object { Set-MonitorBrightness -Monitor $_ -Value '{query}' } "
